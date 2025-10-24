@@ -380,7 +380,7 @@ def send_command(payload: CommandSendRequest):
 
 # Feature 3.1 fix: Client fetch pending commands and mark as sent immediately
 @app.get("/api/device/{device_id}/commands")
-def get_pending_commands(device_id: str = Path(..., alias="deviceId")):
+def get_pending_commands(device_id: str):
     conn = get_connection()
     cur = conn.cursor()
 
